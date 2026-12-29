@@ -1,19 +1,13 @@
 # Time to Next Purchase
 
-Estimate days until the next purchase among observed returns. This example uses the original XGBoost absolute-error settings directly, without the PyCaret orchestration layer. Model metadata and an unused quantile setting are omitted from the estimator call.
+**[Read the original training script](train_model_return_pycaret.py)**
 
-Synthetic return times depend on prior order count and recency. The example retains outcomes from 28 through 550 days and reserves a later cohort for evaluation after a 550-day gap. The seeded run gives a mean absolute error of 47.1 days versus 74.0 for the training median. About 39% of predictions fall within 30 days.
+This script prepares a cohort of observed returns, builds features and trains a PyCaret regression model with XGBoost. The target is time to another purchase. The observed-return filter limits how the model can be interpreted for customers without a recorded return.
 
-This is conditional regression. The eligibility filter uses the outcome, so this score cannot be extrapolated to all customers. The original target builder was unavailable. The synthetic time equation is a new illustration.
+## Source and reproducibility
 
-## Reproduce the example
+The file above is an unchanged historical source snapshot, including exploratory branches and comments. It requires the original data environment and supporting modules that are not bundled here. It contains database access calls. Review the source before running it. No customer dataset, credentials or trained model files are included.
 
-Use Python 3.11 in a fresh virtual environment.
+## Separate synthetic example
 
-```bash
-python -m pip install -r requirements.txt
-python model.py
-python -m pytest -q
-```
-
-This standalone reconstruction uses generated data only. All reported metrics describe the simulation. The historical dataset, database connections, fitted model files and operational configuration are excluded.
+The [runnable example](examples/README.md) is a later, simplified reconstruction. Run its commands from the `examples` directory. Its tests and metrics apply only to generated data. They do not validate the historical model.
